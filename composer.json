@@ -1,0 +1,25 @@
+{
+    "name": "vendor/miam-menu",
+    "type": "wordpress-plugin",
+    "autoload": {
+        "psr-4": {
+            "MiamMenu\\": "src/"
+        }
+    },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "wp-coding-standards/wpcs": "^3.4.1"
+    },
+    "config": {
+        "allow-plugins": {
+            "dealerdirect/phpcodesniffer-composer-installer": true
+        }
+    },
+    "scripts": {
+        "format": "pint",
+        "lint": [
+            "pint --test",
+            "phpcs"
+        ]
+    }
+}

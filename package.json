@@ -1,0 +1,11 @@
+{
+  "name": "menu-options",
+  "version": "1.0.0",
+  "scripts": {
+    "start": "wp-scripts start src/menu-options/index.js --output-path=build/menu-options",
+    "build": "wp-scripts build src/menu-options/index.js --output-path=build/menu-options"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.27.0"
+  }
+}
