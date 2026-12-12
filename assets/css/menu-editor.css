@@ -7,7 +7,7 @@
 .editor-styles-wrapper .wp-block-miam-menu-menu-item h3 {
 	color: rgb(134, 55, 16);
 	font-size: clamp(1.3rem, 5vw, 1.7rem);
-	font-weight: 700;
+	font-weight: 500;
 	margin-bottom: 1.5rem;
 	text-transform: uppercase;
 }
@@ -19,5 +19,5 @@
 .editor-styles-wrapper .wp-block-miam-menu-menu-item .menu-item__price {
 	color: var(--primary-brown, rgb(134, 55, 16));
 	font-size: 1.2rem;
-	font-weight: 600;
+	font-weight: 400;
 }
