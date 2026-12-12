@@ -2,9 +2,15 @@ import { registerPlugin } from '@wordpress/plugins';
 import { registerBlockType } from '@wordpress/blocks';
 import { PluginDocumentSettingPanel } from '@wordpress/editor';
 import { useEntityProp } from '@wordpress/core-data';
-import { SelectControl, TextControl, TextareaControl, ToggleControl } from '@wordpress/components';
+import {
+	SelectControl,
+	TextControl,
+	TextareaControl,
+	ToggleControl,
+} from '@wordpress/components';
 import { useSelect } from '@wordpress/data';
 import { InnerBlocks, useBlockProps } from '@wordpress/block-editor';
+import menuItemMetadata from '../blocks/menu-item/block.json';
 
 const PRICE_OPTIONS = [
 	{ value: 'contact', label: 'Contact us' },
@@ -21,8 +27,20 @@ const SALAD_OPTIONS = [
 
 const MENU_ITEM_TEMPLATE = [
 	[ 'core/heading', { level: 3, placeholder: 'Menu item name' } ],
-	[ 'core/paragraph', { className: 'menu-item__description', placeholder: 'Description (optional)' } ],
-	[ 'core/paragraph', { className: 'menu-item__price', placeholder: 'Price or serving details (optional)' } ],
+	[
+		'core/paragraph',
+		{
+			className: 'menu-item__description',
+			placeholder: 'Description (optional)',
+		},
+	],
+	[
+		'core/paragraph',
+		{
+			className: 'menu-item__price',
+			placeholder: 'Price or serving details (optional)',
+		},
+	],
 ];
 
 function EditMenuItem() {
@@ -35,16 +53,15 @@ function EditMenuItem() {
 	);
 }
 
-registerBlockType( 'miam-menu/menu-item', {
-	title: 'Menu item',
-	category: 'widgets',
-	icon: 'food',
+registerBlockType( menuItemMetadata.name, {
+	apiVersion: menuItemMetadata.apiVersion,
+	title: menuItemMetadata.title,
+	category: menuItemMetadata.category,
+	icon: menuItemMetadata.icon,
 	edit: EditMenuItem,
 	save: () => <InnerBlocks.Content />,
-	supports: {
-		html: false,
-		reusable: false,
-	},
+	supports: menuItemMetadata.supports,
+	textdomain: menuItemMetadata.textdomain,
 } );
 
 function MenuOptions() {
@@ -62,7 +79,10 @@ function MenuOptions() {
 	const priceOption = meta.price_options || 'contact';
 
 	return (
-		<PluginDocumentSettingPanel name="miam-menu-options" title="Options du menu">
+		<PluginDocumentSettingPanel
+			name="miam-menu-options"
+			title="Options du menu"
+		>
 			<TextareaControl
 				label="Menu description"
 				value={ meta.menu_description || '' }
@@ -110,13 +130,17 @@ function MenuOptions() {
 			<ToggleControl
 				label="Comes with bread"
 				checked={ String( meta.comes_with_bread ) === '1' }
-				onChange={ ( value ) => update( 'comes_with_bread', value ? '1' : '0' ) }
+				onChange={ ( value ) =>
+					update( 'comes_with_bread', value ? '1' : '0' )
+				}
 			/>
 
 			<ToggleControl
 				label="Featured menu"
 				checked={ String( meta.featured_item ) === '1' }
-				onChange={ ( value ) => update( 'featured_item', value ? '1' : '0' ) }
+				onChange={ ( value ) =>
+					update( 'featured_item', value ? '1' : '0' )
+				}
 			/>
 		</PluginDocumentSettingPanel>
 	);

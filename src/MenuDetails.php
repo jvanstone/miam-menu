@@ -57,7 +57,7 @@ class MenuDetails
                     <p>$<?php echo esc_html($price); ?> each</p>
                 <?php endif; ?>
             <?php else : ?>
-                <a class="button" href="<?php echo esc_url($contact_url); ?>" target="_blank" rel="noopener"><?php esc_html_e('Contact us for a quote', 'miam-menu'); ?></a>
+                <a class="wp-element-button" href="<?php echo esc_url($contact_url); ?>" target="_blank" rel="noopener"><?php esc_html_e('Contact us for a quote', 'miam-menu'); ?></a>
             <?php endif; ?>
         </div>
 

@@ -1,0 +1,42 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "miam-menu/menu-item",
+	"title": "Menu item",
+	"category": "widgets",
+	"icon": "food",
+	"textdomain": "miam-menu",
+	"selectors": {
+		"color": {
+			"text": ".wp-block-miam-menu-menu-item h3"
+		},
+		"typography": {
+			"root": ".wp-block-miam-menu-menu-item h3"
+		}
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"color": {
+			"background": true,
+			"link": true,
+			"text": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true,
+			"textAlign": true
+		},
+		"spacing": {
+			"blockGap": true,
+			"margin": true,
+			"padding": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		}
+	}
+}

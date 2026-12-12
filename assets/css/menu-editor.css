@@ -1,23 +1,5 @@
-.editor-styles-wrapper .wp-block-miam-menu-menu-item {
-	border: 1px dashed #ccc;
-	margin-block: 1.5rem;
-	padding: 1rem;
-}
-
-.editor-styles-wrapper .wp-block-miam-menu-menu-item h3 {
-	color: rgb(134, 55, 16);
-	font-size: clamp(1.3rem, 5vw, 1.7rem);
-	font-weight: 500;
-	margin-bottom: 1.5rem;
-	text-transform: uppercase;
-}
-
-.editor-styles-wrapper .wp-block-miam-menu-menu-item .menu-item__description {
-	font-size: clamp(1.1rem, 4vw, 1.35rem);
-}
-
-.editor-styles-wrapper .wp-block-miam-menu-menu-item .menu-item__price {
-	color: var(--primary-brown, rgb(134, 55, 16));
-	font-size: 1.2rem;
-	font-weight: 400;
+:where(.editor-styles-wrapper .wp-block-miam-menu-menu-item) {
+	border: 1px dashed var(--wp--preset--color--contrast, currentColor);
+	margin-block: var(--wp--preset--spacing--30, 1.5rem);
+	padding: var(--wp--preset--spacing--20, 1rem);
 }

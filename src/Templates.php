@@ -137,15 +137,8 @@ class Templates
         }
 
         $menu_item_block = register_block_type(
-            'miam-menu/menu-item',
+            __DIR__ . '/blocks/menu-item',
             [
-                'api_version'     => 3,
-                'title'           => __('Menu item', 'miam-menu'),
-                'category'        => 'widgets',
-                'supports'        => [
-                    'html'      => false,
-                    'reusable'  => false,
-                ],
                 'render_callback' => static function ($attributes, $content) {
                     return '<div ' . get_block_wrapper_attributes(['class' => 'menu-item']) . '>' . wp_kses_post((string) $content) . '</div>';
                 },
@@ -158,17 +151,10 @@ class Templates
         }
 
         $block_type = register_block_type(
-            'miam-menu/menu-details',
+            __DIR__ . '/blocks/menu-details',
             [
-                'api_version'     => 3,
-                'title'           => __('Menu details', 'miam-menu'),
-                'category'        => 'widgets',
-                'supports'        => [
-                    'inserter' => false,
-                    'html'     => false,
-                ],
                 'render_callback' => static function () {
-                    return MenuDetails::render(get_the_ID());
+                    return '<div ' . get_block_wrapper_attributes() . '>' . MenuDetails::render(get_the_ID()) . '</div>';
                 },
             ]
         );

@@ -84,7 +84,7 @@ class Menus
 
     private function details($id)
     {
-        $get = fn($key) => (string) get_post_meta($id, $key, true);
+        $get = fn ($key) => (string) get_post_meta($id, $key, true);
         $lines = [];
         $option = $get('price_options') ?: 'contact';
         $price = $get('price');
@@ -122,6 +122,6 @@ class Menus
     {
         wp_register_style('miam-menus', false, [], '1.0.0');
         wp_enqueue_style('miam-menus');
-        wp_add_inline_style('miam-menus', '.featured-menus{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2rem;list-style:none;padding:0}.featured-menus .menu_link{display:block;text-decoration:none;color:inherit}.featured-menus img{width:100%;aspect-ratio:4/3;object-fit:cover}.featured-menus .menu-more{text-decoration:underline}');
+        wp_add_inline_style('miam-menus', ':where(.featured-menus){display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--wp--style--block-gap,var(--wp--preset--spacing--40,2rem));list-style:none;padding:0}:where(.featured-menus .menu_link){display:block;text-decoration:none;color:inherit}:where(.featured-menus img){width:100%;aspect-ratio:4/3;object-fit:cover}:where(.featured-menus .menu-more){text-decoration:underline}');
     }
 }
