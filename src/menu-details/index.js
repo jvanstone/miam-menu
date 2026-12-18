@@ -5,7 +5,6 @@ import ServerSideRender from '@wordpress/server-side-render';
 import { __ } from '@wordpress/i18n';
 import metadata from '../blocks/menu-details/block.json';
 
-const MENU_POST_TYPES = [ 'menus', 'menu' ];
 
 function DetailsPlaceholder() {
 	return (
@@ -24,7 +23,7 @@ function DetailsPlaceholder() {
 function Edit( { context } ) {
 	const { postId, postType } = context;
 	const blockProps = useBlockProps();
-	const isMenu = !! postId && MENU_POST_TYPES.includes( postType );
+	const isMenu = !! postId && postType === 'menus';
 
 	return (
 		<div { ...blockProps }>

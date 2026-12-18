@@ -161,8 +161,8 @@ class Migration
             return $this->result($post_id, 'Not found', __('No post exists with this ID.', 'miam-menu'));
         }
 
-        if (!in_array($post->post_type, ['menus', 'menu'], true)) {
-            return $this->result($post_id, 'Unsupported post type', __('Only menu and menus posts are included in this migration.', 'miam-menu'));
+        if ('menus' !== $post->post_type) {
+            return $this->result($post_id, 'Unsupported post type', __('Only menus posts are included in this migration.', 'miam-menu'));
         }
 
         if (!current_user_can('edit_post', $post_id)) {

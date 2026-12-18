@@ -8,7 +8,7 @@ class Templates
 {
     private string $block_template_error = '';
 
-    private array $registered_block_templates = [];
+    private ?\WP_Block_Template $registered_block_template = null;
 
     public function __construct()
     {
@@ -37,7 +37,7 @@ class Templates
 
         if (
             !$post
-            || !in_array($post->post_type, ['menus', 'menu'], true)
+            || 'menus' !== $post->post_type
             || '' !== trim($post->post_content)
             || post_password_required($post)
         ) {
@@ -57,36 +57,20 @@ class Templates
     {
         if (
             'wp_template' !== $template_type
-            || !is_singular(['menus', 'menu'])
+            || !is_singular('menus')
             || empty($query['slug__in'])
+            || !in_array('single-menus', $query['slug__in'], true)
+            || !$this->registered_block_template
         ) {
             return $templates;
         }
 
-        $post_type = $this->get_queried_post_type();
-
-        if (!in_array($post_type, ['menus', 'menu'], true)) {
-            return $templates;
-        }
-
-        $template_slug = 'menus' === $post_type ? 'single-menus' : 'single-menu';
-
-        if (!in_array($template_slug, $query['slug__in'], true)) {
-            return $templates;
-        }
-
-        $plugin_template = $this->registered_block_templates[$template_slug] ?? null;
-
-        if (!$plugin_template) {
-            return $templates;
-        }
-
-        return [$plugin_template];
+        return [$this->registered_block_template];
     }
 
     public function template_include($template)
     {
-        if (!is_singular(['menus', 'menu'])) {
+        if (!is_singular('menus')) {
             return $template;
         }
 
@@ -108,10 +92,7 @@ class Templates
             return $template;
         }
 
-        $post_type = $this->get_queried_post_type();
-        $theme_template = 'menus' === $post_type
-            ? locate_template('single-menus.php', false, false)
-            : '';
+        $theme_template = locate_template('single-menus.php', false, false);
 
         if ($theme_template) {
             return $theme_template;
@@ -122,16 +103,10 @@ class Templates
         return is_readable($plugin_template) ? $plugin_template : $template;
     }
 
-    private function get_queried_post_type()
-    {
-        $queried_object = get_queried_object();
-
-        return $queried_object instanceof \WP_Post ? $queried_object->post_type : '';
-    }
 
     public function enqueue_assets()
     {
-        if (!is_singular(['menus', 'menu'])) {
+        if (!is_singular('menus')) {
             return;
         }
 
@@ -232,30 +207,23 @@ class Templates
             '{{disclaimer_taxes}}'         => esc_html__('**all prices subject to taxes', 'miam-menu'),
         ]);
 
-        foreach (['menus' => 'single-menus', 'menu' => 'single-menu'] as $post_type => $template_slug) {
-            // 'menu' is a legacy post type some sites use; skip it when it isn't registered.
-            if (!post_type_exists($post_type)) {
-                continue;
-            }
+        $registered = register_block_template(
+            'miam-menu//single-menus',
+            [
+                'title'       => __('MiamMenu Single Menu', 'miam-menu'),
+                'description' => __('The default single-menu layout using this theme’s header and footer.', 'miam-menu'),
+                'post_types'  => ['menus'],
+                'content'     => $content,
+                'plugin'      => 'miam-menu',
+            ]
+        );
 
-            $registered = register_block_template(
-                'miam-menu//' . $template_slug,
-                [
-                    'title'       => __('MiamMenu Single Menu', 'miam-menu'),
-                    'description' => __('The default single-menu layout using this theme’s header and footer.', 'miam-menu'),
-                    'post_types'  => [$post_type],
-                    'content'     => $content,
-                    'plugin'      => 'miam-menu',
-                ]
-            );
-
-            if (is_wp_error($registered)) {
-                $this->block_template_error = $registered->get_error_message();
-                return;
-            }
-
-            $this->registered_block_templates[$template_slug] = $registered;
+        if (is_wp_error($registered)) {
+            $this->block_template_error = $registered->get_error_message();
+            return;
         }
+
+        $this->registered_block_template = $registered;
     }
 
     public function show_block_template_error()
