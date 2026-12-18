@@ -47,6 +47,40 @@ The plugin picks the single-menu template by theme type:
 - Node.js and npm to build the editor scripts and CSS.
 - WordPress 6.7 or newer for the block-theme single-menu template (see above).
 
+## Installation with Composer
+
+The plugin is a private package (`jvanstone/miam-menu`, type `wordpress-plugin`), installed from its GitHub repository. The compiled `build/` and `assets/css/` files are committed, so no npm build is needed on the site.
+
+In the site's `composer.json`, add the repository, the installer path for plugins and the requirement:
+
+```json
+{
+  "repositories": [
+    { "type": "vcs", "url": "git@github.com:jvanstone/miam-menu.git" }
+  ],
+  "require": {
+    "jvanstone/miam-menu": "^1.0"
+  },
+  "extra": {
+    "installer-paths": {
+      "wp-content/plugins/{$name}/": ["type:wordpress-plugin"]
+    }
+  },
+  "config": {
+    "allow-plugins": {
+      "composer/installers": true
+    }
+  }
+}
+```
+
+Then run `composer update jvanstone/miam-menu` (or `composer require jvanstone/miam-menu:^1.0`) and activate **MiamMenu** in the WordPress admin.
+
+- Change `wp-content/plugins/` if the site uses another layout (for example `web/app/plugins/` on Bedrock).
+- Composer needs read access to the private repository: an SSH deploy key, or a GitHub token (`composer config github-oauth.github.com <token>`, kept out of version control). On Platform.sh, add the key or token to the project as well.
+- Versions come from git tags (`v1.0.0`, `v1.1.0`, ...). Tag a new release after pushing changes, and rebuild and commit `build/` and `assets/css/` first.
+- When installed this way the plugin has no `vendor/` of its own; it uses the site's Composer autoloader.
+
 ## Installation and development
 
 From the plugin directory, install PHP and JavaScript dependencies and build:
