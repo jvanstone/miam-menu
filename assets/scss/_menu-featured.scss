@@ -1,0 +1,95 @@
+// Styles for the .featured-menus
+// Specificity rule used here:
+//   :where(everything)        -> 0,0,0  looks: the theme can override freely
+//   :where(wrapper) .class    -> low    layout: survives generic theme ul/li/img rules
+:where(.section--featured-menus) {
+	--fm-accent: var(--wp--preset--color--primary, var(--primary-brown, currentColor));
+	--fm-border: var(--wp--preset--color--contrast, var(--primary-brown, currentColor));
+	--fm-hover-bg: color-mix(in srgb, currentColor 8%, transparent);
+	--fm-radius: 20px;
+	--fm-min-column: 220px;
+
+	margin-block: var(--wp--preset--spacing--50, 2rem);
+	padding-block: var(--wp--preset--spacing--50, 2rem);
+	border-block: 1px solid var(--fm-border);
+}
+
+:where(.section--featured-menus h2) {
+	margin: 0;
+	font-size: var(--wp--preset--font-size--large, 1.25rem);
+	font-weight: 700;
+	text-align: center;
+	text-transform: uppercase;
+}
+
+// Layout
+:where(.section--featured-menus) .featured-menus {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--fm-min-column)), 1fr));
+	gap: var(--wp--style--block-gap, var(--wp--preset--spacing--40, 2rem));
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+:where(.section--featured-menus) .featured-menus > li {
+	margin: 0;
+	padding: var(--wp--preset--spacing--10, 0.5rem);
+	text-align: center;
+}
+
+:where(.section--featured-menus) .menu_link {
+	display: block;
+	height: 100%;
+}
+
+:where(.section--featured-menus) .menu_link img {
+	display: block;
+	width: 100%;
+	height: auto; // Lets aspect-ratio win over the img height attribute.
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+}
+
+// Looks
+:where(.section--featured-menus .featured-menus > li) {
+	border: 1px solid transparent;
+	border-radius: var(--fm-radius);
+}
+
+:where(.section--featured-menus .featured-menus > li:hover),
+:where(.section--featured-menus .featured-menus > li:focus-within) {
+	border-color: var(--fm-border);
+	background-color: var(--fm-hover-bg);
+}
+
+:where(.section--featured-menus .menu_link) {
+	color: inherit;
+	text-decoration: none;
+}
+
+:where(.section--featured-menus .menu_link:focus-visible) {
+	outline: 2px solid var(--fm-accent);
+	outline-offset: 2px;
+}
+
+:where(.section--featured-menus .menu_link h3) {
+	min-height: 3.125rem; // min-height so long titles don't overlap.
+	color: var(--fm-accent);
+	font-size: var(--wp--preset--font-size--large, 1.25rem);
+	font-weight: 700;
+	text-transform: uppercase;
+}
+
+// Excludes the image wrapper, which may also be a div.
+:where(.section--featured-menus .menu_link div:not(.menu-image)),
+:where(.section--featured-menus .menu_link p) {
+	margin-top: var(--wp--preset--spacing--30, 1.5rem);
+	font-size: var(--wp--preset--font-size--medium, 1rem);
+	text-align: left;
+}
+
+:where(.section--featured-menus .menu_link span) {
+	color: var(--fm-accent);
+}
+

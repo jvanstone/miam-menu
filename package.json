@@ -2,10 +2,13 @@
   "name": "menu-options",
   "version": "1.0.0",
   "scripts": {
-    "start": "wp-scripts start src/menu-options/index.js --output-path=build/menu-options",
-    "build": "wp-scripts build src/menu-options/index.js --output-path=build/menu-options"
+    "start": "wp-scripts start",
+    "build:js": "wp-scripts build",
+    "build:css": "sass --no-source-map assets/scss/frontend.scss assets/css/frontend.css",
+    "build": "npm run build:js && npm run build:css"
   },
   "devDependencies": {
-    "@wordpress/scripts": "^30.27.0"
+    "@wordpress/scripts": "^30.27.0",
+    "sass": "^1.109.0"
   }
 }

@@ -44,12 +44,7 @@ add_action('enqueue_block_editor_assets', function () {
     $root  = dirname(__DIR__);
     $asset = require $root . '/build/menu-options/index.asset.php';
 
-    wp_enqueue_style(
-        'miam-menu-editor',
-        plugins_url('assets/css/menu-editor.css', $root . '/miam-menu.php'),
-        [],
-        '1.0.0'
-    );
+    \MiamMenu\Assets::enqueue_editor_style();
 
     wp_enqueue_script(
         'miam-menu-options',

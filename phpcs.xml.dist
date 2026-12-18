@@ -2,6 +2,7 @@
 <ruleset name="MiamMenu">
     <file>.</file>
     <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
     <arg name="extensions" value="php"/>
 
     <!-- Pint gère le style ; PHPCS vérifie les règles propres à WordPress. -->

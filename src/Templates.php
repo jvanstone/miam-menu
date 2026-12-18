@@ -18,6 +18,39 @@ class Templates
         add_action('enqueue_block_assets', [$this, 'enqueue_editor_assets']);
         add_action('init', [$this, 'register_site_editor_template'], 20);
         add_action('admin_notices', [$this, 'show_block_template_error']);
+        add_filter('render_block_core/post-content', [$this, 'legacy_content_fallback'], 10, 3);
+    }
+
+    /**
+     * Block templates render `core/post-content`, which is empty for menus that
+     * have not been migrated. Mirror single-menu.php by falling back to the
+     * legacy ACF `menu` field.
+     */
+    public function legacy_content_fallback($block_content, $parsed_block, $block)
+    {
+        if ('' !== trim((string) $block_content)) {
+            return $block_content;
+        }
+
+        $post_id = isset($block->context['postId']) ? absint($block->context['postId']) : 0;
+        $post = $post_id ? get_post($post_id) : null;
+
+        if (
+            !$post
+            || !in_array($post->post_type, ['menus', 'menu'], true)
+            || '' !== trim($post->post_content)
+            || post_password_required($post)
+        ) {
+            return $block_content;
+        }
+
+        $legacy_html = MenuContent::legacy_html($post_id);
+
+        if ('' === trim($legacy_html)) {
+            return $block_content;
+        }
+
+        return '<div class="entry-content wp-block-post-content">' . $legacy_html . '</div>';
     }
 
     public function prefer_plugin_template($templates, $query, $template_type)
@@ -102,32 +135,17 @@ class Templates
             return;
         }
 
-        $this->enqueue_menu_styles();
+        Assets::enqueue_frontend_style();
     }
 
     public function enqueue_editor_assets()
     {
+        // enqueue_block_assets also fires on the front end, which enqueue_assets() handles.
         if (!is_admin()) {
             return;
         }
 
-        $screen = get_current_screen();
-
-        if (!$screen || 'site-editor' !== $screen->id) {
-            return;
-        }
-
-        $this->enqueue_menu_styles();
-    }
-
-    private function enqueue_menu_styles()
-    {
-        wp_enqueue_style(
-            'miam-menu-single',
-            plugins_url('assets/css/menu.css', dirname(__DIR__) . '/miam-menu.php'),
-            [],
-            '1.0.0'
-        );
+        Assets::enqueue_frontend_style();
     }
 
     public function register_site_editor_template()
@@ -153,14 +171,40 @@ class Templates
         $block_type = register_block_type(
             __DIR__ . '/blocks/menu-details',
             [
-                'render_callback' => static function () {
-                    return '<div ' . get_block_wrapper_attributes() . '>' . MenuDetails::render(get_the_ID()) . '</div>';
+                'render_callback' => static function ($attributes, $content, $block) {
+                    $post_id = isset($block->context['postId']) ? absint($block->context['postId']) : get_the_ID();
+
+                    return '<div ' . get_block_wrapper_attributes() . '>' . MenuDetails::render($post_id) . '</div>';
                 },
             ]
         );
 
         if (!$block_type) {
             $this->block_template_error = __('The MiamMenu details block could not be registered.', 'miam-menu');
+            return;
+        }
+
+        $featured_block = register_block_type(
+            __DIR__ . '/blocks/featured-menus',
+            [
+                'render_callback' => static function ($attributes) {
+                    $html = Menus::render([
+                        'featured' => !empty($attributes['featured']),
+                        'count'    => $attributes['count'] ?? 3,
+                        'title'    => $attributes['title'] ?? '',
+                    ]);
+
+                    if ('' === $html) {
+                        return '';
+                    }
+
+                    return '<div ' . get_block_wrapper_attributes() . '>' . $html . '</div>';
+                },
+            ]
+        );
+
+        if (!$featured_block) {
+            $this->block_template_error = __('The MiamMenu featured menus block could not be registered.', 'miam-menu');
             return;
         }
 
@@ -182,7 +226,18 @@ class Templates
             return;
         }
 
+        // Same strings as templates/single-menu.php, so one translation covers both.
+        $content = strtr($content, [
+            '{{disclaimer_prices_change}}' => esc_html__('*all prices are subject to change without notice', 'miam-menu'),
+            '{{disclaimer_taxes}}'         => esc_html__('**all prices subject to taxes', 'miam-menu'),
+        ]);
+
         foreach (['menus' => 'single-menus', 'menu' => 'single-menu'] as $post_type => $template_slug) {
+            // 'menu' is a legacy post type some sites use; skip it when it isn't registered.
+            if (!post_type_exists($post_type)) {
+                continue;
+            }
+
             $registered = register_block_template(
                 'miam-menu//' . $template_slug,
                 [

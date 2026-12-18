@@ -35,6 +35,12 @@ class MenuContent
         return wp_kses((string) $html, self::allowed_tags());
     }
 
+    /** Sanitized HTML of the legacy ACF `menu` field, or '' when empty. */
+    public static function legacy_html($post_id)
+    {
+        return self::sanitize((string) get_post_meta($post_id, 'menu', true));
+    }
+
     public static function to_blocks($html)
     {
         if (!class_exists(\DOMDocument::class) || !function_exists('serialize_block')) {

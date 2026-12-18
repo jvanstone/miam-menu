@@ -151,7 +151,7 @@ class Register
     public function miam_register_ACF()
     {
 
-        if (! function_exists('acf_add_local_field_group') || ! function_exists('acf_add_local_field_group')) {
+        if (! function_exists('acf_add_local_field_group')) {
             return;
         }
 

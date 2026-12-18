@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "miam-menu/featured-menus",
+	"title": "Featured menus",
+	"category": "widgets",
+	"icon": "star-filled",
+	"description": "Shows featured or related menus. Same output as the [get-menus] shortcode.",
+	"textdomain": "miam-menu",
+	"attributes": {
+		"featured": {
+			"type": "boolean",
+			"default": false
+		},
+		"count": {
+			"type": "number",
+			"default": 3
+		},
+		"title": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"html": false,
+		"spacing": {
+			"margin": true,
+			"padding": true
+		}
+	},
+	"style": "miam-menu-frontend",
+	"editorScript": "miam-menu-featured-menus-editor"
+}

@@ -5,6 +5,9 @@
 	"title": "Menu details",
 	"category": "widgets",
 	"textdomain": "miam-menu",
+	"usesContext": [ "postId", "postType" ],
+	"style": "miam-menu-frontend",
+	"editorScript": "miam-menu-details-editor",
 	"supports": {
 		"inserter": false,
 		"html": false,

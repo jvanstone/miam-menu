@@ -20,7 +20,6 @@ if ($is_block_theme) :
 <?php else : ?>
     <?php get_header(); ?>
 <?php endif; ?>
-?>
 
 <main id="primary" class="site-main miam-menu-main">
     <?php while (have_posts()) : ?>
@@ -47,7 +46,7 @@ if ($is_block_theme) :
                 <?php if ('' !== trim(get_the_content())) : ?>
                     <?php the_content(); ?>
                 <?php else : ?>
-                    <?php echo wp_kses((string) get_post_meta($menu_id, 'menu', true), \MiamMenu\MenuContent::allowed_tags()); ?>
+                    <?php echo \MiamMenu\MenuContent::legacy_html($menu_id); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Sanitized with wp_kses in MenuContent::sanitize().?>
                 <?php endif; ?>
 
                 <div class="single-menu__disclaimer">
