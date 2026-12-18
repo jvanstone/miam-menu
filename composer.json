@@ -1,6 +1,12 @@
 {
-    "name": "vendor/miam-menu",
+    "name": "jvanstone/miam-menu",
+    "description": "MiamMenu – Simple Food Menu",
     "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "require": {
+        "php": ">=8.0",
+        "composer/installers": "^1.0 || ^2.0"
+    },
     "autoload": {
         "psr-4": {
             "MiamMenu\\": "src/"
@@ -12,6 +18,7 @@
     },
     "config": {
         "allow-plugins": {
+            "composer/installers": true,
             "dealerdirect/phpcodesniffer-composer-installer": true
         }
     },
